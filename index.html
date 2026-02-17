@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="AI-Kita.id — Solusi Automasi & AI untuk UMKM, Startup, dan Perusahaan Berkembang di Indonesia."/>
+  <meta property="og:title" content="AI-Kita.id — Solusi AI untuk Bisnis Anda"/>
+  <meta property="og:description" content="Kami bantu bisnis Anda tumbuh dengan automasi berbasis AI — workflow n8n, chatbot, dashboard, dan integrasi sistem."/>
+  <meta property="og:type" content="website"/>
+  <title>AI-Kita.id — Solusi AI untuk Bisnis Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/6281234567890?text=Halo%20AI-Kita%2C%20saya%20ingin%20konsultasi%20gratis" class="wa-float" target="_blank" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>Chat Sekarang</span>
+  </a>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" fill="#00C896"/>
+            <rect x="18" y="2" width="12" height="12" rx="2" fill="#00C896" opacity=".5"/>
+            <rect x="2" y="18" width="12" height="12" rx="2" fill="#00C896" opacity=".5"/>
+            <rect x="18" y="18" width="12" height="12" rx="2" fill="#00C896"/>
+          </svg>
+        </div>
+        <span>AI-Kita<em>.id</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#proses">Cara Kerja</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+      </ul>
+      <a href="#kontak" class="btn-nav">Konsultasi Gratis</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#layanan" onclick="closeMobile()">Layanan</a></li>
+        <li><a href="#portfolio" onclick="closeMobile()">Portfolio</a></li>
+        <li><a href="#proses" onclick="closeMobile()">Cara Kerja</a></li>
+        <li><a href="#harga" onclick="closeMobile()">Harga</a></li>
+        <li><a href="#testimoni" onclick="closeMobile()">Testimoni</a></li>
+        <li><a href="#kontak" onclick="closeMobile()" class="mobile-cta">Konsultasi Gratis</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Solusi AI Terjangkau untuk Bisnis Indonesia
+        </div>
+        <h1>
+          <span class="h1-top">Otomasi Bisnis</span>
+          <span class="h1-middle">dengan <em>Kecerdasan</em></span>
+          <span class="h1-bottom">Buatan AI</span>
+        </h1>
+        <p class="hero-desc">
+          Kami bantu UMKM, startup, dan perusahaan kecil Anda bekerja lebih cepat, lebih cerdas, dan lebih efisien — dengan solusi automasi AI yang disesuaikan dengan kebutuhan nyata bisnis Anda.
+        </p>
+        <div class="hero-cta">
+          <a href="#kontak" class="btn-primary">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/></svg>
+            Konsultasi Gratis
+          </a>
+          <a href="#portfolio" class="btn-ghost">
+            Lihat Portfolio
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>30+</strong>
+            <span>Proyek Selesai</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <strong>70%</strong>
+            <span>Rata-rata Efisiensi</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <strong>100%</strong>
+            <span>Klien Puas</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dots">
+              <span class="md-red"></span>
+              <span class="md-yellow"></span>
+              <span class="md-green"></span>
+            </div>
+            <span class="mockup-title">AI-Kita Dashboard</span>
+          </div>
+          <div class="mockup-body">
+            <div class="dash-stats">
+              <div class="dash-stat">
+                <span class="ds-label">Order Diproses</span>
+                <span class="ds-value green">+248</span>
+                <span class="ds-sub">hari ini</span>
+              </div>
+              <div class="dash-stat">
+                <span class="ds-label">Waktu Hemat</span>
+                <span class="ds-value">14.2 jam</span>
+                <span class="ds-sub">minggu ini</span>
+              </div>
+              <div class="dash-stat">
+                <span class="ds-label">Akurasi AI</span>
+                <span class="ds-value green">98.4%</span>
+                <span class="ds-sub">bulan ini</span>
+              </div>
+            </div>
+            <div class="dash-chart">
+              <div class="chart-label">Automasi Workflow</div>
+              <div class="chart-bars">
+                <div class="bar-wrap"><div class="bar" style="--h:45%"></div><span>Sen</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h:72%"></div><span>Sel</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h:58%"></div><span>Rab</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h:85%"></div><span>Kam</span></div>
+                <div class="bar-wrap"><div class="bar active" style="--h:93%"></div><span>Jum</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h:40%"></div><span>Sab</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h:30%"></div><span>Min</span></div>
+              </div>
+            </div>
+            <div class="dash-flow">
+              <span class="flow-tag">n8n</span>
+              <div class="flow-line">
+                <div class="flow-dot active"></div>
+                <div class="flow-progress"></div>
+              </div>
+              <span class="flow-tag">WhatsApp</span>
+              <div class="flow-arrow">→</div>
+              <span class="flow-tag success">✓ Delivered</span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc-1">
+          <svg viewBox="0 0 20 20" fill="#00C896" width="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span>Invoice auto-sent!</span>
+        </div>
+        <div class="floating-card fc-2">
+          <svg viewBox="0 0 20 20" fill="#00C896" width="16"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/></svg>
+          <span>Bot replied in 0.3s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="logos-strip">
+    <div class="container">
+      <p class="logos-label">Teknologi yang kami gunakan</p>
+      <div class="logos-row">
+        <div class="logo-item">n8n</div>
+        <div class="logo-item">Make</div>
+        <div class="logo-item">OpenAI</div>
+        <div class="logo-item">WhatsApp API</div>
+        <div class="logo-item">Airtable</div>
+        <div class="logo-item">Google Workspace</div>
+        <div class="logo-item">Notion</div>
+        <div class="logo-item">Shopify</div>
+        <div class="logo-item">Tokopedia</div>
+        <div class="logo-item">Zapier</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-tag">Layanan Kami</div>
+        <h2>Solusi AI yang kami <br/>rancang untuk bisnis Anda</h2>
+        <p>Tidak ada solusi satu ukuran untuk semua. Kami pelajari bisnis Anda, lalu membangun sistem yang benar-benar sesuai.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-reveal>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="sc-num">01</div>
+          <h3>Workflow Automation</h3>
+          <p>Otomasi proses bisnis berulang menggunakan n8n, Make, atau Zapier. Hubungkan semua tools Anda tanpa perlu coding manual.</p>
+          <ul class="sc-list">
+            <li>Auto-reply order & invoice</li>
+            <li>Sinkronisasi data multi-platform</li>
+            <li>Notifikasi otomatis tim & pelanggan</li>
+          </ul>
+          <div class="sc-tags">
+            <span>n8n</span><span>Make</span><span>Zapier</span>
+          </div>
+        </div>
+
+        <div class="service-card featured-card" data-reveal>
+          <div class="fc-badge">Terpopuler</div>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="sc-num">02</div>
+          <h3>AI Chatbot & Assistant</h3>
+          <p>Chatbot cerdas untuk customer service, sales, atau knowledge base internal — terintegrasi WhatsApp, Telegram, dan website.</p>
+          <ul class="sc-list">
+            <li>Customer service 24/7 otomatis</li>
+            <li>Jawab FAQ & proses order</li>
+            <li>Handoff ke agen manusia</li>
+          </ul>
+          <div class="sc-tags">
+            <span>GPT-4</span><span>WhatsApp</span><span>Telegram</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="sc-num">03</div>
+          <h3>Dashboard & Analytics</h3>
+          <p>Visualisasikan data bisnis real-time. Insight yang tepat untuk keputusan lebih cepat dan lebih akurat.</p>
+          <ul class="sc-list">
+            <li>Dashboard penjualan real-time</li>
+            <li>Laporan otomatis harian/mingguan</li>
+            <li>Prediksi trend berbasis AI</li>
+          </ul>
+          <div class="sc-tags">
+            <span>Looker</span><span>PowerBI</span><span>Custom</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="sc-num">04</div>
+          <h3>Document AI Processing</h3>
+          <p>Ekstrak, klasifikasi, dan proses dokumen secara otomatis. Hemat jam kerja manual untuk invoice, kontrak, laporan.</p>
+          <ul class="sc-list">
+            <li>OCR & ekstraksi data otomatis</li>
+            <li>Klasifikasi dokumen dengan AI</li>
+            <li>Ekspor ke sistem akuntansi</li>
+          </ul>
+          <div class="sc-tags">
+            <span>OCR</span><span>NLP</span><span>PDF AI</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 009 9"/></svg>
+          </div>
+          <div class="sc-num">05</div>
+          <h3>API & System Integration</h3>
+          <p>Integrasikan semua platform bisnis — CRM, ERP, marketplace, sistem legacy — dalam satu ekosistem terhubung.</p>
+          <ul class="sc-list">
+            <li>Koneksi marketplace (Tokopedia, Shopee)</li>
+            <li>Integrasi ERP & akuntansi</li>
+            <li>Custom webhook & REST API</li>
+          </ul>
+          <div class="sc-tags">
+            <span>REST API</span><span>Webhook</span><span>ETL</span>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="sc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="sc-num">06</div>
+          <h3>Maintenance & Support</h3>
+          <p>Dukungan teknis ongoing agar sistem Anda berjalan optimal. Update, monitoring, dan penyesuaian sesuai pertumbuhan bisnis.</p>
+          <ul class="sc-list">
+            <li>Monitoring sistem 24/7</li>
+            <li>Update & optimasi rutin</li>
+            <li>Response time < 4 jam</li>
+          </ul>
+          <div class="sc-tags">
+            <span>SLA</span><span>Monitor</span><span>Updates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section bg-dark" id="portfolio">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-tag">Portfolio & Demo</div>
+        <h2>Hasil nyata untuk <br/>klien nyata</h2>
+        <p>Berikut beberapa proyek yang telah kami kerjakan — dari automasi sederhana hingga sistem AI yang kompleks.</p>
+      </div>
+
+      <!-- Portfolio Tabs -->
+      <div class="portfolio-tabs">
+        <button class="ptab active" data-tab="all">Semua</button>
+        <button class="ptab" data-tab="automation">Automation</button>
+        <button class="ptab" data-tab="chatbot">Chatbot</button>
+        <button class="ptab" data-tab="dashboard">Dashboard</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+
+        <!-- Card 1 -->
+        <div class="pcard" data-cat="automation" data-reveal>
+          <div class="pcard-visual">
+            <div class="workflow-demo">
+              <div class="wf-header">
+                <span class="wf-title">Order Processing Pipeline</span>
+                <span class="wf-status running">● Live</span>
+              </div>
+              <div class="wf-nodes">
+                <div class="wf-node trigger">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/></svg>
+                  Tokopedia
+                </div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-node process">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                  n8n Process
+                </div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-node output">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/></svg>
+                  WA Notif
+                </div>
+              </div>
+              <div class="wf-metrics">
+                <div class="wf-m"><span>2,847</span> orders/bulan</div>
+                <div class="wf-m"><span>0.8s</span> avg response</div>
+                <div class="wf-m green"><span>99.2%</span> uptime</div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard-info">
+            <div class="pcard-cat">Automation</div>
+            <h3>Otomasi Order & Invoice — Toko Fashion</h3>
+            <p>Sistem automasi lengkap dari order masuk hingga invoice terkirim dan stok terupdate. Mengurangi 6 jam kerja manual per hari.</p>
+            <div class="pcard-results">
+              <div class="pr-item">
+                <strong>-87%</strong>
+                <span>Waktu proses order</span>
+              </div>
+              <div class="pr-item">
+                <strong>Rp 18jt</strong>
+                <span>Penghematan/bulan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pcard" data-cat="chatbot" data-reveal>
+          <div class="pcard-visual">
+            <div class="chat-demo">
+              <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div>
+                  <div class="chat-name">AI Assistant — Klinik Sehat</div>
+                  <div class="chat-online">● Online</div>
+                </div>
+              </div>
+              <div class="chat-messages">
+                <div class="chat-msg user">Halo, saya mau daftar konsultasi dokter besok</div>
+                <div class="chat-msg bot">
+                  Halo! Dengan senang hati saya bantu 😊 <br/>Tersedia jadwal besok:<br/>
+                  • Dr. Andi — 09:00, 11:00, 14:00<br/>
+                  • Dr. Sari — 10:00, 15:00, 16:30<br/>
+                  Jam berapa yang cocok?
+                </div>
+                <div class="chat-msg user">Dr. Andi jam 9 ya</div>
+                <div class="chat-msg bot">
+                  ✅ <strong>Booking berhasil!</strong><br/>
+                  Dr. Andi • Selasa, 09:00<br/>
+                  Konfirmasi dikirim ke WA Anda.
+                </div>
+              </div>
+              <div class="chat-input">
+                <span>Ketik pesan...</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="pcard-info">
+            <div class="pcard-cat">Chatbot</div>
+            <h3>AI Booking Assistant — Klinik Kesehatan</h3>
+            <p>Chatbot WhatsApp cerdas untuk booking, reminder, dan follow-up pasien. Terintegrasi sistem jadwal dokter secara real-time.</p>
+            <div class="pcard-results">
+              <div class="pr-item">
+                <strong>340+</strong>
+                <span>Booking/bulan via bot</span>
+              </div>
+              <div class="pr-item">
+                <strong>24/7</strong>
+                <span>Layanan tanpa henti</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pcard" data-cat="dashboard" data-reveal>
+          <div class="pcard-visual">
+            <div class="analytics-demo">
+              <div class="ad-header">
+                <span class="ad-title">Sales Analytics — Real Estate</span>
+                <span class="ad-range">30 Hari Terakhir</span>
+              </div>
+              <div class="ad-kpis">
+                <div class="ad-kpi">
+                  <span class="kpi-val">Rp 4.2M</span>
+                  <span class="kpi-lbl">Total Revenue</span>
+                  <span class="kpi-chg up">▲ 23%</span>
+                </div>
+                <div class="ad-kpi">
+                  <span class="kpi-val">87</span>
+                  <span class="kpi-lbl">Leads Masuk</span>
+                  <span class="kpi-chg up">▲ 41%</span>
+                </div>
+                <div class="ad-kpi">
+                  <span class="kpi-val">12.4%</span>
+                  <span class="kpi-lbl">Konversi</span>
+                  <span class="kpi-chg down">▼ 2%</span>
+                </div>
+              </div>
+              <div class="ad-sparklines">
+                <svg viewBox="0 0 200 50" class="sparkline">
+                  <polyline points="0,40 20,35 40,38 60,20 80,25 100,15 120,18 140,8 160,12 180,6 200,4" fill="none" stroke="#00C896" stroke-width="2"/>
+                  <polyline points="0,40 20,35 40,38 60,20 80,25 100,15 120,18 140,8 160,12 180,6 200,4 200,50 0,50" fill="url(#gr)" stroke="none"/>
+                  <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00C896" stop-opacity=".3"/><stop offset="100%" stop-color="#00C896" stop-opacity="0"/></linearGradient></defs>
+                </svg>
+              </div>
+              <div class="ad-table">
+                <div class="at-row header"><span>Produk</span><span>Unit</span><span>Revenue</span></div>
+                <div class="at-row"><span>Type 36</span><span>14</span><span class="green">Rp 1.4M</span></div>
+                <div class="at-row"><span>Type 45</span><span>9</span><span class="green">Rp 1.8M</span></div>
+                <div class="at-row"><span>Ruko</span><span>3</span><span class="green">Rp 1.0M</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard-info">
+            <div class="pcard-cat">Dashboard</div>
+            <h3>Sales Intelligence Dashboard — Properti</h3>
+            <p>Dashboard analitik real-time yang mengintegrasikan data dari CRM, marketplace, dan tim lapangan. Update otomatis setiap 5 menit.</p>
+            <div class="pcard-results">
+              <div class="pr-item">
+                <strong>+41%</strong>
+                <span>Lead visibility</span>
+              </div>
+              <div class="pr-item">
+                <strong>-3 hari</strong>
+                <span>Cycle time laporan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pcard" data-cat="automation" data-reveal>
+          <div class="pcard-visual">
+            <div class="workflow-demo">
+              <div class="wf-header">
+                <span class="wf-title">Social Media Automation</span>
+                <span class="wf-status running">● Live</span>
+              </div>
+              <div class="wf-nodes">
+                <div class="wf-node trigger">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+                  Schedule
+                </div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-node process">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>
+                  AI Write
+                </div>
+                <div class="wf-arrow">→</div>
+                <div class="wf-node output">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="14"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+                  Post All
+                </div>
+              </div>
+              <div class="wf-metrics">
+                <div class="wf-m"><span>28</span> post/bulan</div>
+                <div class="wf-m"><span>4</span> platform</div>
+                <div class="wf-m green"><span>Auto</span> caption AI</div>
+              </div>
+            </div>
+          </div>
+          <div class="pcard-info">
+            <div class="pcard-cat">Automation</div>
+            <h3>Auto Content Publishing — Brand Fashion</h3>
+            <p>Konten media sosial dibuat dan dijadwalkan otomatis oleh AI. Dari satu brief, AI generate caption + hashtag untuk 4 platform sekaligus.</p>
+            <div class="pcard-results">
+              <div class="pr-item">
+                <strong>28 jam</strong>
+                <span>Hemat/bulan</span>
+              </div>
+              <div class="pr-item">
+                <strong>+312%</strong>
+                <span>Konsistensi posting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSES -->
+  <section class="section" id="proses">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-tag">Cara Kerja</div>
+        <h2>Dari konsultasi ke live <br/>dalam 2–4 minggu</h2>
+        <p>Proses kami simple dan transparan. Anda selalu tahu di mana posisi proyek berjalan.</p>
+      </div>
+      <div class="process-timeline">
+        <div class="process-step" data-reveal>
+          <div class="ps-number">01</div>
+          <div class="ps-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="ps-content">
+            <h3>Discovery Call</h3>
+            <p>Sesi 30 menit gratis untuk memahami bisnis, proses, dan tantangan Anda. Kami identifikasi peluang automasi terbesar.</p>
+            <div class="ps-duration">1–2 hari</div>
+          </div>
+          <div class="ps-connector"></div>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="ps-number">02</div>
+          <div class="ps-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="ps-content">
+            <h3>Proposal & Blueprint</h3>
+            <p>Kami buat proposal teknis lengkap: arsitektur solusi, timeline, estimasi ROI, dan biaya. Tidak ada biaya tersembunyi.</p>
+            <div class="ps-duration">2–3 hari</div>
+          </div>
+          <div class="ps-connector"></div>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="ps-number">03</div>
+          <div class="ps-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="ps-content">
+            <h3>Build & Testing</h3>
+            <p>Development dengan metodologi agile. Setiap sprint ada demo. Anda bisa review dan request perubahan sebelum go-live.</p>
+            <div class="ps-duration">1–3 minggu</div>
+          </div>
+          <div class="ps-connector"></div>
+        </div>
+
+        <div class="process-step" data-reveal>
+          <div class="ps-number">04</div>
+          <div class="ps-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="ps-content">
+            <h3>Launch & Handover</h3>
+            <p>Go-live dengan zero downtime. Training tim Anda, dokumentasi lengkap, dan support 30 hari pertama sudah termasuk.</p>
+            <div class="ps-duration">1–2 hari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section class="section bg-dark" id="harga">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-tag">Investasi</div>
+        <h2>Harga yang jelas, <br/>tanpa kejutan</h2>
+        <p>Pilih paket yang sesuai kebutuhan, atau hubungi kami untuk solusi custom.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card" data-reveal>
+          <div class="pc-tier">Starter</div>
+          <div class="pc-price">
+            <span class="pc-amount">Rp 5 Juta</span>
+            <span class="pc-note">sekali bayar</span>
+          </div>
+          <p class="pc-desc">Cocok untuk UMKM yang baru mulai eksplorasi automasi.</p>
+          <ul class="pc-features">
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>1 workflow automation</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Integrasi 2–3 platform</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Setup & konfigurasi</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dokumentasi dasar</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Support 30 hari</li>
+          </ul>
+          <a href="#kontak" class="btn-outline-card">Mulai Sekarang</a>
+        </div>
+
+        <div class="price-card popular" data-reveal>
+          <div class="popular-badge">✦ Paling Populer</div>
+          <div class="pc-tier">Growth</div>
+          <div class="pc-price">
+            <span class="pc-amount green">Rp 15 Juta</span>
+            <span class="pc-note">sekali bayar</span>
+          </div>
+          <p class="pc-desc">Untuk bisnis yang serius tumbuh dengan AI sebagai fondasi.</p>
+          <ul class="pc-features">
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Hingga 5 workflow</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>AI Chatbot terintegrasi</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dashboard analytics</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Training tim (2 sesi)</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Support 3 bulan</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dokumentasi lengkap</li>
+          </ul>
+          <a href="#kontak" class="btn-primary-card">Mulai Sekarang</a>
+        </div>
+
+        <div class="price-card" data-reveal>
+          <div class="pc-tier">Enterprise</div>
+          <div class="pc-price">
+            <span class="pc-amount">Custom</span>
+            <span class="pc-note">sesuai kebutuhan</span>
+          </div>
+          <p class="pc-desc">Solusi skala penuh untuk perusahaan dengan kebutuhan kompleks.</p>
+          <ul class="pc-features">
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Unlimited workflows</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Solusi fully custom</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dedicated support team</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>SLA terjamin</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>On-premise option</li>
+          </ul>
+          <a href="#kontak" class="btn-outline-card">Diskusi Dulu</a>
+        </div>
+      </div>
+
+      <div class="pricing-note">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+        Semua harga sudah termasuk konsultasi, development, testing, dan training awal. Tidak ada biaya tersembunyi.
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="section" id="testimoni">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-tag">Testimoni</div>
+        <h2>Yang mereka katakan <br/>tentang AI-Kita</h2>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"Awalnya saya skeptis — bisa nggak AI benar-benar membantu toko online saya? Ternyata dalam 2 minggu, semua order sudah diproses otomatis. Tim customer service saya bisa fokus ke hal yang lebih penting."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar">RH</div>
+            <div>
+              <div class="ta-name">Rina Handayani</div>
+              <div class="ta-role">Owner, TokoFashion Malang</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↑ Efisiensi 78%</span>
+          </div>
+        </div>
+
+        <div class="tcard featured-tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"ROI-nya luar biasa. Kami bayar sekali, tapi sistem yang dibuat AI-Kita sudah menghemat biaya operasional lebih dari 3x lipat investasinya hanya dalam 2 bulan pertama. Sangat recommended untuk startup."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar green">BP</div>
+            <div>
+              <div class="ta-name">Bagas Prasetyo</div>
+              <div class="ta-role">CTO, StartupTech Jakarta</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↑ ROI 312% dalam 2 bulan</span>
+          </div>
+        </div>
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"Dashboard yang mereka buat benar-benar game changer buat tim sales kami. Data dari 5 sumber berbeda sekarang muncul di satu tempat, real-time. Keputusan yang dulu butuh 2 hari sekarang bisa diambil dalam 5 menit."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar">DL</div>
+            <div>
+              <div class="ta-name">Dian Lestari</div>
+              <div class="ta-role">Sales Director, Properti Nusantara</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↑ Kecepatan keputusan 90%</span>
+          </div>
+        </div>
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"Chatbot yang AI-Kita buat sekarang handle 80% pertanyaan pasien secara otomatis. Resepsionis kami bisa lebih fokus melayani pasien yang datang langsung. Booking via WhatsApp naik drastis."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar">AS</div>
+            <div>
+              <div class="ta-name">dr. Arief Santoso</div>
+              <div class="ta-role">Direktur, Klinik Sehat Bersama</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↑ Booking 340 pasien/bulan</span>
+          </div>
+        </div>
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"Proses onboarding-nya smooth banget. Mereka bener-bener ngerti bisnis kami dulu sebelum mulai coding. Hasilnya? Workflow yang dibuat persis sesuai kebutuhan kami, bukan solusi generik."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar">YP</div>
+            <div>
+              <div class="ta-name">Yudi Pratama</div>
+              <div class="ta-role">Founder, Kuliner Express Bandung</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↓ Proses order dari 8 menit → 45 detik</span>
+          </div>
+        </div>
+
+        <div class="tcard" data-reveal>
+          <div class="tcard-stars">★★★★★</div>
+          <blockquote>"Sebagai pemilik UMKM dengan budget terbatas, saya sangat appreciate transparansi harga dari AI-Kita. Tidak ada biaya yang tiba-tiba muncul, dan hasilnya benar-benar sesuai ekspektasi."</blockquote>
+          <div class="tcard-author">
+            <div class="ta-avatar">MW</div>
+            <div>
+              <div class="ta-name">Maya Wijaya</div>
+              <div class="ta-role">Owner, Butik Batik Yogyakarta</div>
+            </div>
+          </div>
+          <div class="tcard-result">
+            <span>↑ Revenue 45% setelah 3 bulan</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-dark" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="faq-layout">
+          <div class="faq-left">
+            <div class="section-tag">FAQ</div>
+            <h2>Pertanyaan yang sering ditanya</h2>
+            <p>Tidak menemukan jawaban yang Anda cari? Langsung hubungi kami.</p>
+            <a href="#kontak" class="btn-ghost-sm">Tanya Langsung →</a>
+          </div>
+          <div class="faq-right">
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Apakah saya perlu tim IT internal?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+              <div class="faq-a">Tidak perlu sama sekali. Kami menangani semua aspek teknis dari awal hingga akhir. Setelah selesai, kami melatih tim Anda agar bisa mengoperasikan dan melakukan update kecil secara mandiri tanpa coding.</div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Berapa lama proses pengerjaan?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+              <div class="faq-a">Paket Starter biasanya 3–7 hari kerja. Growth 2–4 minggu. Enterprise bisa 1–3 bulan tergantung kompleksitas. Kami selalu memberikan timeline yang realistis dan tertulis di proposal sebelum mulai.</div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Platform apa saja yang bisa diintegrasikan?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+              <div class="faq-a">Hampir semua platform: WhatsApp Business, Tokopedia, Shopee, Shopify, Google Workspace, Notion, Airtable, Slack, dan ratusan lainnya. Selama ada API atau webhook, kami bisa integrasikan.</div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Apakah data bisnis saya aman?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+              <div class="faq-a">Keamanan data adalah prioritas utama. Kami menggunakan enkripsi end-to-end, akses berbasis role, dan bisa mengatur agar semua data tetap berada di server milik Anda sendiri (on-premise) untuk Enterprise.</div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" onclick="toggleFaq(this)">
+                Apa yang terjadi jika ada error setelah go-live?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+              <div class="faq-a">Semua paket termasuk masa support pasca-deploy. Bug kritis kami tangani dalam &lt;4 jam. Untuk Enterprise, ada monitoring 24/7 dengan alerting otomatis sehingga kami tahu masalah sebelum Anda merasakannya.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="section kontak-section" id="kontak">
+    <div class="container">
+      <div class="kontak-grid">
+        <div class="kontak-left">
+          <div class="section-tag">Mulai Sekarang</div>
+          <h2>Konsultasi gratis, <br/>tanpa komitmen</h2>
+          <p>Ceritakan bisnis Anda. Dalam 24 jam kami akan hubungi Anda dengan analisis awal dan estimasi kasar solusi yang cocok.</p>
+          <div class="kontak-info">
+            <div class="ki-item">
+              <div class="ki-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+              </div>
+              <div>
+                <div class="ki-label">WhatsApp</div>
+                <a href="https://wa.me/6281234567890" class="ki-value">+62 812-3456-7890</a>
+              </div>
+            </div>
+            <div class="ki-item">
+              <div class="ki-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+              </div>
+              <div>
+                <div class="ki-label">Email</div>
+                <a href="mailto:halo@ai-kita.id" class="ki-value">halo@ai-kita.id</a>
+              </div>
+            </div>
+            <div class="ki-item">
+              <div class="ki-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <div class="ki-label">Response Time</div>
+                <div class="ki-value">Dalam 24 jam kerja</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kontak-right">
+          <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nama Anda *</label>
+                <input type="text" name="nama" placeholder="Budi Santoso" required/>
+              </div>
+              <div class="form-group">
+                <label>Nama Bisnis *</label>
+                <input type="text" name="bisnis" placeholder="Toko Online Anda" required/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>WhatsApp *</label>
+                <input type="tel" name="wa" placeholder="+62 812..." required/>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="email@bisnis.com"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Layanan yang Diminati *</label>
+              <select name="layanan" required>
+                <option value="">— Pilih layanan —</option>
+                <option>Workflow Automation</option>
+                <option>AI Chatbot & Assistant</option>
+                <option>Dashboard & Analytics</option>
+                <option>Document AI Processing</option>
+                <option>API & System Integration</option>
+                <option>Tidak yakin, butuh konsultasi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ceritakan kebutuhan Anda</label>
+              <textarea name="pesan" rows="4" placeholder="Contoh: Saya punya toko online di Tokopedia, ingin otomasi notifikasi order ke WhatsApp dan update stok otomatis..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+              Kirim & Mulai Konsultasi
+            </button>
+            <div class="form-success" id="formSuccess">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Terima kasih! Kami akan menghubungi Anda dalam 24 jam.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="2" width="12" height="12" rx="2" fill="#00C896"/>
+                <rect x="18" y="2" width="12" height="12" rx="2" fill="#00C896" opacity=".5"/>
+                <rect x="2" y="18" width="12" height="12" rx="2" fill="#00C896" opacity=".5"/>
+                <rect x="18" y="18" width="12" height="12" rx="2" fill="#00C896"/>
+              </svg>
+            </div>
+            <span>AI-Kita<em>.id</em></span>
+          </a>
+          <p>Solusi automasi & AI yang terjangkau untuk bisnis Indonesia. Kami percaya teknologi AI seharusnya bisa diakses oleh semua skala bisnis.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="#layanan">Workflow Automation</a></li>
+            <li><a href="#layanan">AI Chatbot</a></li>
+            <li><a href="#layanan">Dashboard Analytics</a></li>
+            <li><a href="#layanan">Document AI</a></li>
+            <li><a href="#layanan">API Integration</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#proses">Cara Kerja</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="https://wa.me/6281234567890">WhatsApp</a></li>
+            <li><a href="mailto:halo@ai-kita.id">halo@ai-kita.id</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 AI-Kita.id — Semua hak dilindungi.</p>
+        <div class="footer-legal">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
